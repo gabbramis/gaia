@@ -1,5 +1,3 @@
-export const googleReviewsUrl = 'https://share.google/bfU228BYy2xObNBMC';
-
 export const googleReviews = [
   {
     name: 'Agustin Silva',

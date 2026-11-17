@@ -1,8 +1,6 @@
-import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Star } from 'lucide-react';
 import { TrackedWhatsAppLink } from '@/components/ui/TrackedWhatsAppLink';
 import { BrandsMarquee } from '@/components/ui/BrandsMarquee';
-import { googleReviewsUrl } from '@/lib/google-reviews';
 
 export function Hero() {
   return (
@@ -55,7 +53,7 @@ export function Hero() {
             />
           </TrackedWhatsAppLink>
 
-          <Link
+          <a
             href="#trabajos"
             className="group inline-flex min-h-14 items-center justify-center gap-3 border border-[var(--gaia-pink)]/55 px-7 py-3 font-sans text-sm font-medium text-[var(--gaia-beige)] transition-colors hover:border-[var(--gaia-pink)] hover:bg-[var(--gaia-pink)]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gaia-pink)]"
           >
@@ -65,23 +63,18 @@ export function Hero() {
               aria-hidden="true"
               className="transition-transform duration-300 group-hover:translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </Link>
+          </a>
         </div>
 
-        <a
-          href={googleReviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Gaia Studio tiene 5,0 estrellas y 6 opiniones en Google Maps. Ver opiniones, abre en una nueva pestaña"
-          className="hero-rise group mt-8 inline-flex items-center gap-3 border-b border-[var(--gaia-pink)]/50 pb-2 font-sans text-xs text-[var(--gaia-beige)] transition-colors hover:border-[var(--gaia-pink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gaia-pink)]"
+        <div
+          className="hero-rise mt-8 inline-flex items-center gap-3 border-b border-[var(--gaia-pink)]/50 pb-2 font-sans text-xs text-[var(--gaia-beige)]"
           style={{ animationDelay: '440ms' }}
         >
           <span className="flex gap-0.5 text-[var(--gaia-pink)]" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => <Star key={index} size={14} fill="currentColor" strokeWidth={1.5} />)}
           </span>
-          <span><strong className="font-semibold">5,0 estrellas</strong> en Google Maps · 6 opiniones</span>
-          <ArrowUpRight size={15} aria-hidden="true" className="text-[var(--gaia-pink)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+          <span><strong className="font-semibold">5,0 estrellas</strong> en Google Maps</span>
+        </div>
       </div>
 
       {/* Brands strip */}

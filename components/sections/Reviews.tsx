@@ -1,15 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Star, X } from 'lucide-react';
-import { googleReviews, googleReviewsUrl } from '@/lib/google-reviews';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react';
+import { googleReviews } from '@/lib/google-reviews';
 
 type Review = (typeof googleReviews)[number];
 
-function ReviewCard({ review, onReadMore }: { review: Review; onReadMore: () => void }) {
+function ReviewCard({ review }: { review: Review }) {
+  const quoteId = useId();
   const quoteRef = useRef<HTMLQuoteElement>(null);
   const [isTruncated, setIsTruncated] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     if (!quoteRef.current) return;
@@ -36,16 +38,22 @@ function ReviewCard({ review, onReadMore }: { review: Review; onReadMore: () => 
       <div className="flex gap-0.5 text-[var(--gaia-pink)]" aria-label="5 de 5 estrellas">
         {Array.from({ length: 5 }, (_, index) => <Star key={index} size={13} fill="currentColor" strokeWidth={1.5} aria-hidden="true" />)}
       </div>
-      <blockquote ref={quoteRef} className="mt-4 line-clamp-3 font-serif text-[17px] leading-[1.4] tracking-tight">
+      <blockquote
+        id={quoteId}
+        ref={quoteRef}
+        className={`mt-4 font-serif text-[17px] leading-[1.4] tracking-tight ${isExpanded ? '' : 'line-clamp-3'}`}
+      >
         “{review.quote}”
       </blockquote>
       {isTruncated && (
         <button
           type="button"
-          onClick={onReadMore}
+          onClick={() => setIsExpanded((expanded) => !expanded)}
+          aria-controls={quoteId}
+          aria-expanded={isExpanded}
           className="mb-4 mt-2 w-fit border-b border-[var(--gaia-pink)]/60 pb-0.5 font-sans text-[11px] font-semibold text-[var(--gaia-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gaia-pink)]"
         >
-          Leer completa
+          {isExpanded ? 'Leer menos' : 'Leer completa'}
         </button>
       )}
       <figcaption className={`mt-auto flex items-center gap-3 border-t border-[var(--gaia-pink)]/25 pt-3 ${isTruncated ? '' : 'mt-4'}`}>
@@ -64,16 +72,6 @@ function ReviewCard({ review, onReadMore }: { review: Review; onReadMore: () => 
 
 export function Reviews() {
   const listRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [selectedReview, setSelectedReview] = useState<Review | null>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (selectedReview && !dialog.open) dialog.showModal();
-    if (!selectedReview && dialog.open) dialog.close();
-  }, [selectedReview]);
 
   const moveReviews = (direction: -1 | 1) => {
     const list = listRef.current;
@@ -99,20 +97,14 @@ export function Reviews() {
               Trabajar con Gaia, en sus palabras.
             </h2>
           </div>
-          <a
-            href={googleReviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ver las 6 opiniones de Gaia Studio en Google Maps, abre en una nueva pestaña"
-            className="group inline-flex w-fit items-center gap-2 border-b border-[var(--gaia-pink)]/50 pb-1 font-sans text-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gaia-pink)]"
+          <div
+            className="inline-flex w-fit items-center gap-2 border-b border-[var(--gaia-pink)]/50 pb-1 font-sans text-xs"
           >
             <span className="flex gap-0.5 text-[var(--gaia-pink)]" aria-hidden="true">
               {Array.from({ length: 5 }, (_, index) => <Star key={index} size={12} fill="currentColor" strokeWidth={1.5} />)}
             </span>
-            <strong className="font-semibold">5,0</strong>
-            <span className="text-[var(--gaia-beige)]/75">· 6 opiniones</span>
-            <ArrowUpRight size={14} aria-hidden="true" className="text-[var(--gaia-pink)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+            <strong className="font-semibold">5,0 estrellas</strong>
+          </div>
         </div>
 
         <div
@@ -123,11 +115,7 @@ export function Reviews() {
           className="reviews-track flex snap-x snap-mandatory gap-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gaia-pink)]"
         >
           {googleReviews.map((review) => (
-            <ReviewCard
-              key={review.name}
-              review={review}
-              onReadMore={() => setSelectedReview(review)}
-            />
+            <ReviewCard key={review.name} review={review} />
           ))}
         </div>
 
@@ -142,38 +130,6 @@ export function Reviews() {
             </button>
           </div>
         </div>
-
-        <dialog
-          ref={dialogRef}
-          onClose={() => setSelectedReview(null)}
-          aria-labelledby="resena-completa-titulo"
-          className="m-auto max-h-[80vh] w-[min(90vw,34rem)] overflow-y-auto border border-[var(--gaia-pink)]/40 bg-[var(--gaia-burgundy)] p-6 text-[var(--gaia-beige)] shadow-2xl backdrop:bg-[var(--gaia-black)]/75 sm:p-8"
-        >
-          {selectedReview && (
-            <div>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--gaia-pink)]">Reseña en Google Maps</p>
-                  <h3 id="resena-completa-titulo" className="sr-only">Reseña completa de {selectedReview.name}</h3>
-                </div>
-                <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Cerrar reseña" className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--gaia-pink)]/40 text-[var(--gaia-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gaia-pink)]">
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="mt-6 flex gap-0.5 text-[var(--gaia-pink)]" aria-label="5 de 5 estrellas">
-                {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" strokeWidth={1.5} aria-hidden="true" />)}
-              </div>
-              <blockquote className="my-6 font-serif text-xl leading-relaxed sm:text-2xl">“{selectedReview.quote}”</blockquote>
-              <div className="flex items-center gap-3 border-t border-[var(--gaia-pink)]/25 pt-4">
-                <Image src={selectedReview.avatarUrl} alt={'Imagen de perfil de ' + selectedReview.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
-                <a href={selectedReview.profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-sans text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gaia-pink)]">
-                  {selectedReview.name}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          )}
-        </dialog>
       </div>
     </section>
   );
