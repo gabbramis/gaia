@@ -8,7 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { TrackedWhatsAppLink } from '@/components/ui/TrackedWhatsAppLink';
 
-export function Navigation() {
+export function Navigation({ announcementBar = false }: { announcementBar?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -68,7 +68,7 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent ${isScrolled ? 'backdrop-blur-md py-2 md:py-4' : 'py-4 md:py-6'
+      className={`fixed left-0 right-0 z-50 border-b border-transparent transition-all duration-500 ${announcementBar ? 'top-[var(--gaia-announcement-height)]' : 'top-0'} ${isScrolled ? 'backdrop-blur-md py-2 md:py-4' : 'py-4 md:py-6'
         } ${isScrolled ? 'bg-[rgba(80,7,18,0.95)] border-b-[rgba(237,154,188,0.2)]' : 'bg-[rgba(80,7,18,0)] border-b-transparent'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
@@ -80,11 +80,12 @@ export function Navigation() {
               e.preventDefault();
               handleNavClick('/');
             }}
+            aria-label="Gaia Studio, inicio"
             className="font-serif text-2xl md:text-3xl text-[var(--gaia-beige)] hover:text-[var(--gaia-pink)] transition-colors duration-300 tracking-tight relative z-50"
           >
             <Image
               src="/logo-pink.png"
-              alt="Gaia Logo"
+              alt=""
               width={56}
               height={56}
               className="h-10 sm:h-12 md:h-14 w-auto"

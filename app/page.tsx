@@ -2,12 +2,19 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { Navigation } from '@/components/ui/Navigation';
 import { Hero } from '@/components/sections/Hero';
+import { BlackFridayBanner } from '@/components/sections/BlackFridayBanner';
+import { BlackFridayGallery } from '@/components/sections/BlackFridayGallery';
+import { BlackFridayAnnouncement } from '@/components/sections/BlackFridayAnnouncement';
 import { Process } from '@/components/sections/Process';
 import { Cta } from '@/components/sections/Cta';
 import { FeaturedWork } from '@/components/sections/FeaturedWork';
 import { ServicesStrip } from '@/components/sections/ServicesStrip';
 import { Reviews } from '@/components/sections/Reviews';
 import { Footer } from '@/components/sections/Footer';
+import { shouldShowBlackFridayCampaign } from '@/lib/black-friday';
+
+// Revalida la portada para retirar la campaña cuando termina Black Friday.
+export const revalidate = 300;
 
 const Contact = dynamic(
   () => import('@/components/sections/Contact').then((module) => module.Contact),
@@ -45,10 +52,19 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const isBlackFridayActive = shouldShowBlackFridayCampaign();
+
   return (
     <main className="bg-[var(--gaia-burgundy)] min-h-screen overflow-x-hidden w-full">
-      <Navigation />
+      {isBlackFridayActive && <BlackFridayAnnouncement />}
+      <Navigation announcementBar={isBlackFridayActive} />
       <Hero />
+      {isBlackFridayActive && (
+        <>
+          <BlackFridayBanner />
+          <BlackFridayGallery />
+        </>
+      )}
       <Cta />
       <FeaturedWork />
       <ServicesStrip />

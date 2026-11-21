@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { googleReviews } from '@/lib/google-reviews';
 
 type Review = (typeof googleReviews)[number];
@@ -59,10 +59,7 @@ function ReviewCard({ review }: { review: Review }) {
       <figcaption className={`mt-auto flex items-center gap-3 border-t border-[var(--gaia-pink)]/25 pt-3 ${isTruncated ? '' : 'mt-4'}`}>
         <Image src={review.avatarUrl} alt={'Imagen de perfil de ' + review.name} width={36} height={36} className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="min-w-0 font-sans">
-          <a href={review.profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gaia-pink)]">
-            {review.name}
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
+          <span className="block text-xs font-semibold">{review.name}</span>
           <span className="block text-[11px] text-[var(--gaia-beige)]/60">Google Maps</span>
         </span>
       </figcaption>

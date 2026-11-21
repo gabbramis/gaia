@@ -62,6 +62,9 @@
   /* Beige neutral - Cream substitute */
   --gaia-black: #000000;
   /* Black */
+  --gaia-campaign-yellow: #F0FF75;
+  /* Black Friday accent */
+  --gaia-announcement-height: 46px;
   --gaia-white: #FFFFFF;
   /* White */
 
