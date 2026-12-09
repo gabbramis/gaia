@@ -17,6 +17,7 @@ if (!projectToken) {
   }
 } else {
   const initialize = () => {
+    if (window.location.pathname === '/access') return;
     void getPosthogClient();
   };
 

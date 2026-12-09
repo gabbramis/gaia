@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Monsieur_La_Doulaise } from "next/font/google";
-import { FacebookPixel } from '@/components/analytics/FacebookPixel';
+import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { WhatsAppFloatingButton } from '@/components/ui/WhatsAppFloatingButton';
 
 const siteUrl = new URL("https://gaiastudio.com.uy");
@@ -111,29 +110,12 @@ export default function RootLayout({
       <body
         className={`${monsieur.variable} ${inter.variable} ${playfairDisplay.variable} antialiased font-sans overflow-x-hidden`}
       >
-        <Script
+        <script
           id="gaia-organization-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <Script
-          id="gaia-google-analytics"
-          src="https://www.googletagmanager.com/gtag/js?id=G-CW45R8E3FG"
-          strategy="lazyOnload"
-        />
-        <Script
-          id="gaia-google-analytics-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-CW45R8E3FG');
-            `,
-          }}
-        />
-        <FacebookPixel />
+        <SiteAnalytics />
         {children}
         <WhatsAppFloatingButton />
       </body>
