@@ -97,6 +97,7 @@ export const metadata: Metadata = {
   },
   other: {
     "facebook-domain-verification": "0psw2jz8o4parvsgrd98ggam7paiox",
+    "business-profile-verification": "eQ6dmEtKeP_-Dh9gcj4aUTlittA0nKw4UzQvl_FJw2s",
   },
 };
 
