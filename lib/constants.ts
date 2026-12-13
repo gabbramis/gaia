@@ -114,13 +114,13 @@ export const navLinks = [
 // Social Media Links
 export const socialLinks = [
   { platform: "Instagram", url: "https://www.instagram.com/gaia_studio?igsh=MWszOGh5ZnN0MWxpag==", icon: "Instagram" },
-  { platform: "WhatsApp", url: "https://wa.me/59891099805", icon: "MessageCircle" },
+  { platform: "WhatsApp", url: "https://wa.me/59891648227", icon: "MessageCircle" },
   { platform: "LinkedIn", url: "https://www.linkedin.com/company/agencia-gaia-studio/", icon: "Linkedin" },
 ] as const;
 
 // Contact Information
 export const contactInfo = {
   email: "gaiacontacto.studio@gmail.com",
-  phone: "+598 91 099 805",
+  phone: "+598 91 648 227",
   address: "Montevideo, Uruguay",
 } as const;

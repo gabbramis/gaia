@@ -17,7 +17,7 @@ export function TrackedWhatsAppLink({
   message,
   source,
 }: TrackedWhatsAppLinkProps) {
-  const href = `https://wa.me/59891099805?text=${encodeURIComponent(message)}`;
+  const href = `https://wa.me/59891648227?text=${encodeURIComponent(message)}`;
 
   return (
     <a

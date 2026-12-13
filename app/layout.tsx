@@ -24,7 +24,7 @@ const organizationSchema = {
   },
   sameAs: [
     "https://www.instagram.com/gaia_studio?igsh=MWszOGh5ZnN0MWxpag==",
-    "https://wa.me/59891099805",
+    "https://wa.me/59891648227",
   ],
 };
 

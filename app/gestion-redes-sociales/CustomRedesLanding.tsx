@@ -36,7 +36,7 @@ export function CustomRedesLanding() {
       action: 'Click',
     });
     captureClientEvent('whatsapp_link_clicked', { source: `redes_${label}` });
-    window.open(`https://wa.me/59891099805?text=${encodeURIComponent('Hola Gaia, quiero consultarles por estrategia, contenido y redes para mi marca.')}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/59891648227?text=${encodeURIComponent('Hola Gaia, quiero consultarles por estrategia, contenido y redes para mi marca.')}`, '_blank', 'noopener,noreferrer');
   };
 
   const faqs = [

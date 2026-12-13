@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { trackCustomEvent } from '@/lib/analytics/facebook-pixel';
 import { captureClientEvent } from '@/lib/analytics/posthog-client';
 
-const WHATSAPP_URL = 'https://wa.me/59891099805';
+const WHATSAPP_URL = 'https://wa.me/59891648227';
 
 export function WhatsAppFloatingButton() {
   const pathname = usePathname();
